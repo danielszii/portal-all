@@ -21,6 +21,7 @@ import { publicAdmin } from '../domain/admin-permissions.js'
 import { listAccounts, createAccount, editAccount } from '../services/admin-accounts.service.js'
 import { getPortalContent, savePortalContent } from '../services/admin-portal.service.js'
 import { createProduction, createWork, deleteProduction, deleteWork, listProductions, listWorks, updateProduction, updateWork } from '../services/admin-member-content.service.js'
+import { recordAudit } from '../services/admin-audit.service.js'
 
 const router = Router()
 const handle = (fn: RequestHandler): RequestHandler => (req, res, next) => { Promise.resolve(fn(req, res, next)).catch(next) }
@@ -170,6 +171,19 @@ router.post('/cadeiras', handle(async (req, res) => {
   res.status(result.created ? 201 : 200).json(withCadeiraVersion(result.cadeira))
 }))
 router.put('/cadeiras/:numero', handle(async (req, res) => { const ref = chairReference(req.params.numero, req.body); res.json(withCadeiraVersion(await editCadeira(ref.numero, req.body, actor(res), ref.categoria))) }))
+router.delete('/cadeiras/:numero', handle(async (req, res) => {
+  const [number, category, id] = v.text(req.params.numero, 'cadeira', 150).split(':')
+  const numero = chairNumber(number)
+  if (!id || !category || !['TITULAR', 'CORRESPONDENTE', 'HONORARIO', 'IN_MEMORIAM', 'VAGA'].includes(category)) throw new ValidationError('Identificação da cadeira inválida.')
+  await prisma.$transaction(async tx => {
+    const cadeira = await tx.cadeira.findFirst({ where: { id, numero, categoria: category as CategoriaCadeira }, include: { _count: { select: { ocupacoes: true } } } })
+    if (!cadeira) throw new AppError('Cadeira não encontrada.', 404)
+    if (cadeira._count.ocupacoes) throw new AppError('Esta cadeira possui histórico de ocupações e não pode ser excluída.', 409)
+    await tx.cadeira.delete({ where: { id: cadeira.id } })
+    await recordAudit(tx, actor(res), { acao: 'EXCLUIR', recurso: 'CADEIRA', registroId: cadeira.id, resumo: `EXCLUIR: cadeira ${numero}`, detalhes: { numero, categoria: category } })
+  })
+  res.status(204).end()
+}))
 // Lookup de pessoas existentes evita duplicações durante cadastro de cadeiras.
 for (const name of ['academicos', 'patronos'] as const) {
   router.delete(`/${name}/:id`, handle(async (req, res) => {

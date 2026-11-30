@@ -69,7 +69,7 @@ export function loadAdminPage(resource: AdminResource, page: number, q: string, 
 export function loadAdminRecord(resource: AdminResource, id: string, signal?: AbortSignal) {
   return adminRequest<AdminRecord>(`/${resource}/${encodeURIComponent(id)}`, { signal })
 }
-export function deleteAdminRecord(resource: Exclude<AdminResource, 'cadeiras'>, id: string, csrfToken: string) {
+export function deleteAdminRecord(resource: AdminResource, id: string, csrfToken: string) {
   return adminRequest<void>(`/${resource}/${encodeURIComponent(id)}`, { method: 'DELETE', csrfToken })
 }
 export function loadAdminGallery(page: number, eventoId: string, signal?: AbortSignal) {
@@ -121,7 +121,8 @@ export function adminItem(resource: AdminResource, record: AdminRecord): AdminLi
     const { atual: current, membro: person, ocupacoes, status } = situacaoCadeira(row.ocupacoes, row.categoria === 'IN_MEMORIAM')
     const founder = ocupacoes.find(o => o.fundador)
     const occupant = current ?? (person ? ocupacoes.find(o => o.academicoId === person.id) : undefined)
-    return { id: `${row.numero}:${row.categoria}:${row.id}`, title: person?.nome ?? `Cadeira ${row.numero} sem titular`, meta: `Cadeira ${row.numero} · Patrono: ${row.patrono.nome}`, status,
+    const categoryLabel = row.categoria === 'CORRESPONDENTE' ? 'Correspondente' : row.categoria === 'HONORARIO' ? 'Honorário' : row.categoria === 'IN_MEMORIAM' ? 'In memoriam' : status
+    return { id: `${row.numero}:${row.categoria}:${row.id}`, title: person?.nome ?? `Cadeira ${row.numero} sem titular`, meta: `Cadeira ${row.numero} · Patrono: ${row.patrono.nome}`, status: categoryLabel,
       values: { nome: person?.nome ?? '', cadeira: String(row.numero), categoria: row.categoria === 'CORRESPONDENTE' ? 'Correspondente' : row.categoria === 'HONORARIO' ? 'Honorário' : row.categoria === 'IN_MEMORIAM' ? 'In Memoriam' : row.categoria === 'VAGA' ? 'Vaga' : 'Titular', patrono: row.patrono.nome,
         fundador: founder?.academico.nome ?? '', posse: occupant?.inicioEm?.slice(0, 10) ?? '', inicioAno: str(occupant?.inicioAno),
         fimEm: occupant?.fimEm?.slice(0, 10) ?? '',

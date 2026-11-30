@@ -78,11 +78,11 @@ export default function AdminResourcePage(props: Props) {
     finally { setBusy(false) }
   }
   const remove = async (item: AdminListItem) => {
-    if (!csrfToken || resource === 'cadeiras' || !can('registros:excluir')) return
+    if (!csrfToken || !can('registros:excluir')) return
     const consequence = resource === 'agenda' ? ' e suas referências na galeria' : ''
     const accepted = await confirmation.confirm({
       title: `Excluir ${singular.toLocaleLowerCase('pt-BR')}?`,
-      message: `“${item.title}” será excluído definitivamente${consequence}. Esta ação não pode ser desfeita. Se quiser apenas escondê-lo do público, escolha “Retirar do site” na edição.`,
+      message: resource === 'cadeiras' ? `“${item.title}” será excluído definitivamente. Cadeiras com histórico de ocupações não podem ser excluídas. Os cadastros de pessoas serão preservados.` : `“${item.title}” será excluído definitivamente${consequence}. Esta ação não pode ser desfeita. Se quiser apenas escondê-lo do público, escolha “Retirar do site” na edição.`,
       confirmLabel: 'Excluir definitivamente',
       tone: 'danger',
     })
@@ -123,7 +123,7 @@ export default function AdminResourcePage(props: Props) {
             <span className={item.status === 'Somente no painel' ? 'draft' : item.status === 'Visível no site' ? 'is-published' : item.status === 'Retirado do site' ? 'is-inactive' : ''}>{item.status}</span>
             <div className="admin-record-actions">
               <button className="admin-edit-action" type="button" disabled={busy} onClick={() => void edit(item)}>{canEdit ? <Pencil size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />} {canEdit && resource === 'cadeiras' && item.status === 'Vaga' ? 'Adicionar titular' : canEdit ? 'Editar' : 'Visualizar'}</button>
-              {resource !== 'cadeiras' && can('registros:excluir') && <button className="admin-delete-action" type="button" disabled={busy} title="Excluir definitivamente" onClick={() => void remove(item)}><Trash2 size={14} aria-hidden="true" /> Excluir</button>}
+              {can('registros:excluir') && <button className="admin-delete-action" type="button" disabled={busy} title="Excluir definitivamente" onClick={() => void remove(item)}><Trash2 size={14} aria-hidden="true" /> Excluir</button>}
             </div>
           </article>)}
         </div>}
