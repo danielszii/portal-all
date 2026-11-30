@@ -1,6 +1,6 @@
 import { situacaoCadeira } from '../../../backend/src/domain/ocupacoes.js'
 import { maxUploadBytes, mediaMimeTypes, type MediaKind } from '../../../backend/src/domain/media.js'
-import { invalidateCadeiras } from './api.js'
+import { invalidateCadeiras, invalidatePublicContent } from './api.js'
 
 export type AdminResource = 'noticias' | 'acervo' | 'biblioteca' | 'agenda' | 'cadeiras'
 export type AdminPage<T> = { items: T[]; total: number; page: number; pageSize: number; totalPages: number }
@@ -53,6 +53,7 @@ export async function adminRequest<T>(path: string, options: { method?: string; 
     if (options.signal?.aborted) throw error
     throw new AdminApiError('Não foi possível confirmar a operação. Confira a conexão e atualize a lista antes de repetir um cadastro.', 0)
   }
+  if (response.ok && !['GET', 'HEAD'].includes((options.method ?? 'GET').toUpperCase())) invalidatePublicContent()
   if (response.status === 204) return undefined as T
   const data = await response.json().catch(() => null) as { error?: string; code?: string; cadeira?: CadeiraAdmin; role?: PersonConfirmation['role']; candidates?: PersonConfirmation['candidates'] } | null
   if (!response.ok) throw new AdminApiError(response.status === 401 ? 'Sua sessão expirou. Entre novamente para continuar.' : data?.error || 'Não foi possível concluir a operação.', response.status,

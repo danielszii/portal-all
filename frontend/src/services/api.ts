@@ -8,6 +8,12 @@ const publicRequests = new Map<string, Promise<unknown>>()
 const publicCacheMs = 60_000
 const institutionListeners = new Set<() => void>()
 
+export function invalidatePublicContent() {
+  publicCache.clear()
+  publicRequests.clear()
+  institutionListeners.forEach(listener => listener())
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const method = (init.method ?? 'GET').toUpperCase()
   const cacheable = method === 'GET' && !path.startsWith('/admin/')
