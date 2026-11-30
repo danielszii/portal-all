@@ -4,19 +4,18 @@ import assert from 'node:assert/strict'
 import { prisma } from '../src/db/prisma.js'
 import { findInicioCadeiras, findInicioNoticias, findInicioAcervo, findInicioEventos } from '../src/repositories/inicio.repository.js'
 
-test('home mantém total de cadeiras, pula vagas e limita os cartões a quatro', async t => {
+test('home informa 40 cadeiras e destaca somente correspondentes ocupadas', async t => {
   const rows = Array.from({ length: 7 }, (_, i) => ({
-    numero: i + 1, patrono: { nome: 'Patrono' }, ocupacoes: i === 0 ? [] : [{
+    numero: i + 1, categoria: i === 0 ? 'VAGA' : i === 1 ? 'TITULAR' : 'CORRESPONDENTE', patrono: { nome: 'Patrono' }, ocupacoes: i === 0 ? [] : [{
       vigente: i !== 1, inicioAno: 2000,
       academico: { nome: `Pessoa ${i}`, fotoUrl: null, inMemoriam: i === 1 },
     }],
   }))
   const query = mockMethod(t, prisma.cadeira, 'findMany', async () => rows)
   const result = await findInicioCadeiras()
-  assert.equal(result.total, 7)
-  assert.deepEqual(result.items.map(c => c.number), ['II', 'III', 'IV', 'V'])
-  assert.equal(result.items[0].status, 'In memoriam')
-  assert.equal(result.items[1].status, 'Titular em exercício')
+  assert.equal(result.total, 40)
+  assert.deepEqual(result.items.map(c => c.number), ['III', 'IV', 'V', 'VI'])
+  assert.equal(result.items[0].status, 'Correspondente')
   assert.ok(!JSON.stringify(query.mock.calls[0].arguments[0]).includes('biografia'))
 })
 

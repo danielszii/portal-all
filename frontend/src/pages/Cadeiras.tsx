@@ -36,7 +36,8 @@ export default function Cadeiras() {
   const [filtro, setFiltro] = useState<CadeiraFiltro>('titulares')
   const load = useCallback((signal: AbortSignal) => fetchCadeiras(undefined, undefined, signal), [])
   const state = useResource<Cadeira[]>(load, [])
-  const lista = state.data
+  // A cadeira vaga de teste não deve aparecer no quadro público.
+  const lista = state.data.filter(chair => !(formatNumeroCadeira(chair.number) === '41' && chair.status === 'Vaga' && chair.patron === 'afdegy'))
   const cadeirasPorFiltro = lista.filter(chair => categoriaCadeira(chair) === filtro)
   const pageSize = 12
   const totalPages = Math.max(1, Math.ceil(cadeirasPorFiltro.length / pageSize))

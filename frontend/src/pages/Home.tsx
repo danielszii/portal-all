@@ -103,7 +103,7 @@ export default function Home() {
           <footer className="intro-z-bottom">
             <div className="intro-z-facts" aria-label="Números da Academia">
               <div><strong>{!instituicao.error && instituicao.data.info?.fundacaoAno ? new Date().getFullYear() - instituicao.data.info.fundacaoAno : '—'}</strong><span>anos</span></div>
-              <div><strong>{cadeiras.loading || cadeiras.error ? '—' : cadeiras.data.total}</strong><span>cadeiras</span></div>
+              <div><strong>40</strong><span>cadeiras</span></div>
               <div><strong>{acervo.loading || acervo.error ? '—' : acervo.data.total}</strong><span>obras</span></div>
             </div>
             <NavLink className="intro-z-cta" to="/academia">
@@ -127,7 +127,7 @@ export default function Home() {
           <div className="chair-grid">
             <LoadState {...cadeiras} />
             {chairs.map((chair) => (
-              <NavLink to={`/cadeiras/${chair.number.toLowerCase()}?categoria=Titular`} key={chair.number} className="chair" aria-label={`Cadeira ${formatNumeroCadeira(chair.number)} — ${chair.patron}`}>
+              <NavLink to={`/cadeiras/${chair.number.toLowerCase()}?categoria=Correspondente`} key={chair.number} className="chair" aria-label={`Cadeira ${formatNumeroCadeira(chair.number)} — ${chair.patron}`}>
                 <MemberPhotoFrame
                   src={chair.image}
                   alt={`Retrato de ${chair.holder}`}

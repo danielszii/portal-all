@@ -12,14 +12,15 @@ export async function findInicioCadeiras() {
       } },
     } },
   })
-  const items = rows.filter(row => !row.categoria || row.categoria === 'TITULAR').map(row => {
+  const correspondentes = rows.filter(row => row.categoria === 'CORRESPONDENTE')
+  const items = correspondentes.map(row => {
     const { membro, status } = situacaoCadeira(row.ocupacoes)
     return { number: romano(row.numero), patron: row.patrono.nome,
       holder: membro?.nome ?? 'Vaga', image: membro?.fotoUrl ?? '',
-      status,
+      status: membro ? 'Correspondente' : status,
     }
   }).filter(c => c.status !== 'Vaga').slice(0, 4)
-  return { total: rows.length, items }
+  return { total: 40, items }
 }
 
 export async function findInicioAcervo() {

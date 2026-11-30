@@ -34,6 +34,12 @@ const publicationHelp: Record<string, string> = {
   RASCUNHO: 'Fica guardado somente no painel para terminar depois.',
   ARQUIVADO: 'Sai do site, mas continua guardado no painel.',
 }
+const workflowHelp: Partial<Record<AdminResource, string>> = {
+  acervo: 'Informe os dados da publicação, escolha o arquivo e a capa, e decida se ela já deve aparecer no site.',
+  noticias: 'Escreva o título, resumo e conteúdo; depois escolha a data e se a notícia deve aparecer no site.',
+  agenda: 'Informe quando e onde acontecerá o evento, acrescente os detalhes e escolha a visibilidade.',
+  cadeiras: 'Informe a cadeira, o membro e o patrono. Alterações de titular preservam o histórico.',
+}
 
 export default function AdminResourcePage(props: Props) {
   const { resource, title, emphasis, description, singular } = props
@@ -94,7 +100,7 @@ export default function AdminResourcePage(props: Props) {
         {props.relatedActions?.filter(action => canOpenAdminPage(action.to, can)).map(action => <NavLink className="admin-secondary-action" to={action.to} key={action.to}>{action.label}</NavLink>)}
         {canEdit && <button className="admin-primary-action" type="button" disabled={busy} onClick={() => {
           setError(''); setFeedback(''); setEditor({ id: null, values: { ...props.defaults } })
-        }}><Plus size={16} aria-hidden="true" /> Novo {singular.toLocaleLowerCase('pt-BR')}</button>}
+        }}><Plus size={16} aria-hidden="true" /> {singular.endsWith('a') ? 'Nova' : 'Novo'} {singular.toLocaleLowerCase('pt-BR')}</button>}
       </AdminPageHeader>
       {feedback && <p className="admin-feedback" role="status">{feedback}</p>}
       {error && <p className="admin-state admin-state-error" role="alert">{error}</p>}
@@ -110,7 +116,7 @@ export default function AdminResourcePage(props: Props) {
         </div>
         {state.loading && <p className="admin-state" role="status">Carregando conteúdo…</p>}
         {state.error && <div className="admin-state admin-state-error" role="alert"><p>{state.error}</p><button type="button" className="filtro-btn" onClick={state.retry}>Tentar novamente</button></div>}
-        {!state.loading && !state.error && items.length === 0 && <p className="admin-state">Nenhum registro encontrado.</p>}
+        {!state.loading && !state.error && items.length === 0 && <p className="admin-state">{search ? 'Nenhum resultado para esta busca. Tente outro termo ou limpe a busca.' : canEdit ? `Nenhum registro cadastrado ainda. Use o botão acima para adicionar ${singular.endsWith('a') ? 'uma nova' : 'um novo'} ${singular.toLocaleLowerCase('pt-BR')}.` : 'Nenhum registro cadastrado ainda.'}</p>}
         {!state.loading && !state.error && <div className="admin-record-list">
           {items.map(item => <article className="admin-record" key={item.id}>
             <div><h2>{item.title}</h2><p>{item.meta}</p></div>
@@ -125,7 +131,7 @@ export default function AdminResourcePage(props: Props) {
       </section>
     </div>
     {editor && <AdminEditor key={editor.id ?? (editor.fixedChairNumber ? `vacant-chair-${editor.values.cadeira}` : 'new')} {...props} editor={editor} fixedChairNumber={editor.fixedChairNumber} onClose={() => setEditor(null)} onSaved={() => {
-      setEditor(null); setFeedback('Dados salvos no banco com sucesso.'); state.retry()
+      setEditor(null); setFeedback('Alterações salvas com sucesso. Confira a visibilidade escolhida na lista.'); state.retry()
     }} />}
   </main>{confirmation.dialog}</>
 }
@@ -147,7 +153,13 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
   const lock = useRef(false)
   const previews = useRef<Record<string, string>>({})
   const coverGeneration = useRef(0)
-  const dialog = useDialog(() => { if (!lock.current) onClose() })
+  const hasChanges = JSON.stringify(values) !== JSON.stringify(editor.values) || Object.keys(files).length > 0
+  const requestClose = async () => {
+    if (lock.current) return
+    if (hasChanges && !readOnly && !await confirmation.confirm({ title: 'Descartar alterações?', message: 'As alterações ainda não foram salvas. Se sair agora, elas serão perdidas.', confirmLabel: 'Descartar alterações', tone: 'warning' })) return
+    onClose()
+  }
+  const dialog = useDialog(() => { void requestClose() })
   useEffect(() => () => { coverGeneration.current++; Object.values(previews.current).forEach(url => URL.revokeObjectURL(url)) }, [])
   const update = (name: string, value: string) => setValues(current => ({ ...current, [name]: value }))
   const setPdfCover = useCallback((file: File) => {
@@ -189,7 +201,9 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
       if (values.status === 'PUBLICADO' && (editor.id === null || editor.values.status !== 'PUBLICADO')) {
         const accepted = await confirmation.confirm({
           title: 'Mostrar no site agora?',
-          message: 'Ao confirmar, este conteúdo ficará visível para todos assim que for salvo.',
+          message: resource === 'noticias' && values.publicadoEm
+            ? 'Ao confirmar, a notícia será salva e ficará visível na data e horário escolhidos.'
+            : 'Ao confirmar, este conteúdo ficará visível para todos assim que for salvo.',
           confirmLabel: 'Salvar e mostrar',
           tone: 'warning',
         })
@@ -222,16 +236,16 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
   }
   const editing = editor.id !== null
   const saveLabel = values.status === 'PUBLICADO' ? 'Salvar e mostrar no site' : values.status === 'RASCUNHO' ? 'Salvar somente no painel' : values.status === 'ARQUIVADO' ? 'Salvar e retirar do site' : 'Salvar alterações'
-  return <><div className="admin-form-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !saving) onClose() }}>
+  return <><div className="admin-form-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !saving) void requestClose() }}>
     <div ref={dialog} tabIndex={-1} className={renderPreview ? 'admin-form-panel has-preview' : 'admin-form-panel'} role="dialog" aria-modal="true" aria-labelledby="admin-form-title">
       <header>
         <div><span>{readOnly ? 'Consulta' : editing ? 'Editar registro' : 'Novo registro'}</span><h2 id="admin-form-title">{readOnly ? 'Visualizar' : editing ? 'Editar' : 'Cadastrar'} {singular.toLocaleLowerCase('pt-BR')}</h2></div>
-        <button type="button" disabled={saving} onClick={onClose} aria-label="Fechar formulário"><X size={19} /></button>
+        <button type="button" disabled={saving} onClick={() => void requestClose()} aria-label="Fechar formulário"><X size={19} /></button>
       </header>
       <div className="admin-form-content">
         <form onSubmit={submit} aria-busy={saving}>
           <span className="visually-hidden" role="status" aria-live="polite">{saving ? 'Salvando dados, aguarde.' : ''}</span>
-          <p className="admin-form-guidance admin-field-wide">{readOnly ? 'Visualização somente para consulta.' : 'Preencha os campos marcados com * antes de salvar.'}</p>
+          <div className="admin-form-guidance admin-field-wide"><strong>{readOnly ? 'Consulta' : 'Como preencher'}</strong><p>{readOnly ? 'Este conteúdo está disponível somente para consulta.' : workflowHelp[resource] ?? 'Preencha os dados e confira as informações antes de salvar.'}</p>{!readOnly && <small>Preencha os campos marcados com *. A prévia mostra como o conteúdo pode aparecer no site.</small>}</div>
           {resource === 'cadeiras' && fixedChairNumber && (
             <select hidden name="status" value="Titular em exercício" disabled aria-hidden="true" tabIndex={-1} onChange={() => undefined}>
               <option value="Titular em exercício">Titular em exercício</option>
@@ -332,7 +346,7 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
           {!readOnly && resource === 'cadeiras' && <p className="admin-field-wide">Para trocar o titular, use “Novo membro” e informe o número da cadeira. A confirmação preservará o anterior no histórico.</p>}
           {error && <p className="admin-field-wide admin-state-error" role="alert">{error}</p>}
           <div className="admin-form-actions">
-            <button type="button" disabled={saving} onClick={onClose}>{readOnly ? 'Fechar' : 'Cancelar'}</button>
+            <button type="button" disabled={saving} onClick={() => void requestClose()}>{readOnly ? 'Fechar' : 'Cancelar'}</button>
             {!readOnly && <button type="submit" disabled={saving || coverPending}>{saving ? 'Salvando…' : coverPending ? 'Aguardando capa…' : saveLabel}</button>}
           </div>
         </form>

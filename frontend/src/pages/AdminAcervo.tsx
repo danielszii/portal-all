@@ -37,7 +37,7 @@ export default function AdminAcervo() {
       { name: 'edicao', label: 'Edição / tomo' },
       { name: 'ano', label: 'Ano', type: 'number', min: 1, max: 9999 },
       { name: 'paginas', label: 'Páginas', type: 'number', min: 1, max: 100000 },
-      { name: 'cor', label: 'Cor da capa', type: 'select', options: [{ value: 'navy', label: 'Azul' }, { value: 'ochre', label: 'Ocre' }, { value: 'ink', label: 'Preto' }] },
+      { name: 'cor', label: 'Cor usada quando não houver imagem de capa', type: 'select', options: [{ value: 'navy', label: 'Azul' }, { value: 'ochre', label: 'Ocre' }, { value: 'ink', label: 'Preto' }] },
       editorialStatus,
       { name: 'descricao', label: 'Descrição', type: 'textarea' },
       { name: 'compraUrl', label: 'Link para comprar (opcional)', type: 'url', placeholder: 'https://marketplace.com/livro' },

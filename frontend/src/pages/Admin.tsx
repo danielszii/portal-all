@@ -24,7 +24,7 @@ export default function Admin() {
         <header className="admin-workspace-header admin-dashboard-header">
           <div>
             <h1 id="admin-modules-title">Painel <em>administrativo</em></h1>
-            <p>Escolha um módulo para consultar ou atualizar as informações do portal.</p>
+            <p>O que você deseja atualizar no site? Escolha uma área para começar.</p>
           </div>
           <div className="admin-session">
             <LayoutDashboard size={18} strokeWidth={1.5} aria-hidden="true" />

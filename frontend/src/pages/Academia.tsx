@@ -67,7 +67,7 @@ export default function Academia() {
       <section className="academia-section academia-editorial wrap">
         <header className="academia-editorial-heading">
           <div><p className="eyebrow">Fundação</p><h2 className="academia-h2">Uma casa nascida<br /><em>da palavra</em></h2></div>
-          <strong className="academia-editorial-stat"><span>Desde</span>{info?.fundacaoAno ?? '—'}</strong>
+          <div className="academia-editorial-note"><span>Fundação</span><p>{info?.fundacaoAno ?? 'Ano não informado'}</p></div>
         </header>
         <div className="academia-editorial-text">{paragraphs(info?.historia)}</div>
       </section>
@@ -89,7 +89,7 @@ export default function Academia() {
       <section className="academia-section academia-editorial wrap">
         <header className="academia-editorial-heading">
           <div><p className="eyebrow">Trajetória</p><h2 className="academia-h2">Um templo vivo<br /><em>da palavra</em></h2></div>
-          <strong className="academia-editorial-stat"><span>História</span>{info?.fundacaoAno ? new Date().getFullYear() - info.fundacaoAno : '—'} <small>anos</small></strong>
+          <div className="academia-editorial-note"><span>História</span><p>{info?.fundacaoAno ? `${new Date().getFullYear() - info.fundacaoAno} anos de trajetória` : 'Ano de fundação não informado'}</p></div>
         </header>
         <div className="academia-editorial-text">{paragraphs(info?.trajetoriaTexto)}</div>
       </section>
@@ -97,7 +97,7 @@ export default function Academia() {
       {hasHymn && <>
         <div className="academia-divider wrap" />
         <section className="academia-section academia-editorial academia-hino wrap">
-          <header className="academia-editorial-heading"><div><p className="eyebrow">Símbolos e tradições</p><h2 className="academia-h2">A voz da<br /><em>Academia</em></h2></div></header>
+          <header className="academia-editorial-heading"><div><p className="eyebrow">Símbolos e tradições</p><h2 className="academia-h2">A voz da <em>Academia</em></h2></div></header>
               <div className={`academia-hino-card${hinoVideoId ? ' has-video' : ''}`}>
                 {hinoVideoId && <div className="academia-hino-thumb" aria-hidden="true">
                   <img src={youtubeThumbnail(hinoVideoId)} alt="" loading="lazy" />
@@ -132,9 +132,9 @@ export default function Academia() {
             const integrantes = conselho.integrantes
             return <section className="diretoria-conselho" key={conselho.id} aria-labelledby={`conselho-${conselho.id}`}>
               <div className="diretoria-conselho-heading"><h3 id={`conselho-${conselho.id}`}>{conselho.nome}</h3><span>{integrantes.length} integrante{integrantes.length !== 1 ? 's' : ''}</span></div>
-              <div className="diretoria-grid">{integrantes.map((d, index) => (
+              <div className="diretoria-grid">{integrantes.map(d => (
                 <article className="diretoria-card" key={`${d.cargo}-${d.nome}`}>
-                  <div className="diretoria-card-top">{d.cargo ? <p className="meta">{d.cargo}</p> : <span className="diretoria-sem-cargo">Integrante</span>}<span>{String(index + 1).padStart(2, '0')}</span></div>
+                  <div className="diretoria-card-top"><p className="meta">{d.cargo || 'Integrante'}</p></div>
                   <h3>{d.nome}</h3>
                   <p className="diretoria-posse">Desde {d.posse}</p>
                 </article>
