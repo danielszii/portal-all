@@ -178,9 +178,9 @@ router.delete('/cadeiras/:numero', handle(async (req, res) => {
   await prisma.$transaction(async tx => {
     const cadeira = await tx.cadeira.findFirst({ where: { id, numero, categoria: category as CategoriaCadeira }, include: { _count: { select: { ocupacoes: true } } } })
     if (!cadeira) throw new AppError('Cadeira não encontrada.', 404)
-    if (cadeira._count.ocupacoes) throw new AppError('Esta cadeira possui histórico de ocupações e não pode ser excluída.', 409)
+    await tx.ocupacaoCadeira.deleteMany({ where: { cadeiraId: cadeira.id } })
     await tx.cadeira.delete({ where: { id: cadeira.id } })
-    await recordAudit(tx, actor(res), { acao: 'EXCLUIR', recurso: 'CADEIRA', registroId: cadeira.id, resumo: `EXCLUIR: cadeira ${numero}`, detalhes: { numero, categoria: category } })
+    await recordAudit(tx, actor(res), { acao: 'EXCLUIR', recurso: 'CADEIRA', registroId: cadeira.id, resumo: `EXCLUIR: cadeira ${numero}`, detalhes: { numero, categoria: category, ocupacoesRemovidas: cadeira._count.ocupacoes } })
   })
   res.status(204).end()
 }))

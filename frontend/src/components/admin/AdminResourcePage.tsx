@@ -82,7 +82,7 @@ export default function AdminResourcePage(props: Props) {
     const consequence = resource === 'agenda' ? ' e suas referências na galeria' : ''
     const accepted = await confirmation.confirm({
       title: `Excluir ${singular.toLocaleLowerCase('pt-BR')}?`,
-      message: resource === 'cadeiras' ? `“${item.title}” será excluído definitivamente. Cadeiras com histórico de ocupações não podem ser excluídas. Os cadastros de pessoas serão preservados.` : `“${item.title}” será excluído definitivamente${consequence}. Esta ação não pode ser desfeita. Se quiser apenas escondê-lo do público, escolha “Retirar do site” na edição.`,
+      message: resource === 'cadeiras' ? `A cadeira de “${item.title}” e todo o seu histórico de ocupações serão excluídos definitivamente. Os cadastros das pessoas vinculadas serão preservados. Esta ação não pode ser desfeita.` : `“${item.title}” será excluído definitivamente${consequence}. Esta ação não pode ser desfeita. Se quiser apenas escondê-lo do público, escolha “Retirar do site” na edição.`,
       confirmLabel: 'Excluir definitivamente',
       tone: 'danger',
     })
