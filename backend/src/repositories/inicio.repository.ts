@@ -12,12 +12,12 @@ export async function findInicioCadeiras() {
       } },
     } },
   })
-  const correspondentes = rows.filter(row => row.categoria === 'CORRESPONDENTE')
-  const items = correspondentes.map(row => {
+  const titulares = rows.filter(row => row.categoria === 'TITULAR' && row.numero <= 40)
+  const items = titulares.map(row => {
     const { membro, status } = situacaoCadeira(row.ocupacoes)
     return { number: romano(row.numero), patron: row.patrono.nome,
       holder: membro?.nome ?? 'Vaga', image: membro?.fotoUrl ?? '',
-      status: membro ? 'Correspondente' : status,
+      status,
     }
   }).filter(c => c.status !== 'Vaga').slice(0, 4)
   return { total: 40, items }

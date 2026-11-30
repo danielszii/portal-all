@@ -9615,18 +9615,22 @@ summary { cursor: pointer; }
 .academia-editorial-note {
   flex: 0 1 320px;
   margin-left: auto;
-  gap: 8px;
+  gap: 10px;
   border-left: 1px solid var(--line);
-  padding: 2px 0 2px 20px;
+  padding: 4px 0 4px 24px;
 }
 .academia-editorial-note span {
   color: var(--institutional-blue);
-  font: 700 10px/1.4 var(--font-mono);
+  font: 700 11px/1.4 var(--font-mono);
   letter-spacing: .1em;
 }
 .academia-editorial-note p {
   color: var(--heading-dark);
-  font: 500 16px/1.55 var(--font-serif);
+  font: 500 clamp(19px, 1.5vw, 23px)/1.4 var(--font-serif);
+}
+.academia-editorial-note-year p {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.1;
 }
 .academia-diretoria .diretoria-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));

@@ -67,7 +67,7 @@ export default function Academia() {
       <section className="academia-section academia-editorial wrap">
         <header className="academia-editorial-heading">
           <div><p className="eyebrow">Fundação</p><h2 className="academia-h2">Uma casa nascida<br /><em>da palavra</em></h2></div>
-          <div className="academia-editorial-note"><span>Fundação</span><p>{info?.fundacaoAno ?? 'Ano não informado'}</p></div>
+          <div className="academia-editorial-note academia-editorial-note-year"><span>Fundação</span><p>{info?.fundacaoAno ?? 'Ano não informado'}</p></div>
         </header>
         <div className="academia-editorial-text">{paragraphs(info?.historia)}</div>
       </section>
