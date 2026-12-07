@@ -84,6 +84,11 @@ export default function Agenda() {
                   <span className={`agenda-tipo agenda-tipo-past ${tipoColor[ev.tipo] ?? 'navy'}`}>{ev.tipo}</span>
                   <h3 className="agenda-titulo-past">{ev.titulo}</h3>
                   <p className="agenda-meta">{formatData(ev.data)} · {ev.hora} · {ev.local}</p>
+                  <details className="agenda-past-details">
+                    <summary>Ver detalhes</summary>
+                    {ev.descricao ? <p className="agenda-desc formatted-text"><FormattedText text={ev.descricao} /></p> : <p className="agenda-desc">Nenhuma descrição disponível.</p>}
+                    {ev.foto && <div className="agenda-past-image"><img src={ev.foto} alt={`Imagem do evento ${ev.titulo}`} loading="lazy" decoding="async" /></div>}
+                  </details>
                 </div>
               </article>
             ))}

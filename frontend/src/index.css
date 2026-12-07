@@ -3873,6 +3873,17 @@ h2 {
   font-size: 22px;
 }
 
+.agenda-past-details { margin-top: 14px; }
+.agenda-past-details summary {
+  width: fit-content;
+  color: var(--institutional-blue);
+  font: 700 11px/1.5 var(--font-mono);
+  cursor: pointer;
+}
+.agenda-past-details .agenda-desc { margin-top: 14px; overflow-wrap: anywhere; }
+.agenda-past-image { max-width: 360px; margin-top: 16px; }
+.agenda-past-image img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
 .agenda-cta {
   padding-block: 72px 88px;
 }
