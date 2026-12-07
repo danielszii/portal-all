@@ -32,7 +32,7 @@ export default function AdminAcervo() {
     relatedActions={[{ label: 'Catálogo da biblioteca', to: '/admin/biblioteca' }]}
     fields={[
       { name: 'titulo', label: 'Título', required: true },
-      { name: 'autorId', label: 'Autor cadastrado', type: 'select', options: authors.data.map(author => ({ value: author.id, label: author.nome })) },
+      { name: 'autorId', label: 'Autor cadastrado', type: 'select', help: 'Selecione o acadêmico autor desta publicação.', options: authors.data.map(author => ({ value: author.id, label: author.nome })) },
       { name: 'categoria', label: 'Tipo', type: 'select', required: true, allowCustom: true, options: ['Livro', 'Caderno', 'Antologia', 'Revista', 'Discurso', 'Estatuto', 'Matéria'] },
       { name: 'edicao', label: 'Edição / tomo' },
       { name: 'ano', label: 'Ano', type: 'number', min: 1, max: 9999 },

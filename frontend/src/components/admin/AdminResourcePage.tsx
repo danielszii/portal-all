@@ -149,6 +149,7 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [previewViewport, setPreviewViewport] = useState<'desktop' | 'tablet' | 'mobile'>('desktop')
+  const [showPreview, setShowPreview] = useState(false)
   const confirmation = useAdminConfirm()
   const lock = useRef(false)
   const previews = useRef<Record<string, string>>({})
@@ -201,10 +202,8 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
       if (values.status === 'PUBLICADO' && (editor.id === null || editor.values.status !== 'PUBLICADO')) {
         const accepted = await confirmation.confirm({
           title: 'Mostrar no site agora?',
-          message: resource === 'noticias' && values.publicadoEm
-            ? 'Ao confirmar, a notícia será salva e ficará visível na data e horário escolhidos.'
-            : 'Ao confirmar, este conteúdo ficará visível para todos assim que for salvo.',
-          confirmLabel: 'Salvar e mostrar',
+          message: `${values.titulo || values.nome || singular}: ${resource === 'noticias' && values.publicadoEm ? 'a notícia será publicada na data e horário escolhidos.' : 'este conteúdo ficará visível no site.'} Confira os dados e a pré-visualização antes de confirmar.`,
+          confirmLabel: 'Publicar no site',
           tone: 'warning',
         })
         if (!accepted) return
@@ -235,7 +234,7 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
     } finally { lock.current = false; setSaving(false) }
   }
   const editing = editor.id !== null
-  const saveLabel = values.status === 'PUBLICADO' ? 'Salvar e mostrar no site' : values.status === 'RASCUNHO' ? 'Salvar somente no painel' : values.status === 'ARQUIVADO' ? 'Salvar e retirar do site' : 'Salvar alterações'
+  const saveLabel = values.status === 'PUBLICADO' ? 'Publicar no site' : values.status === 'RASCUNHO' ? 'Salvar rascunho' : values.status === 'ARQUIVADO' ? 'Salvar e retirar do site' : 'Salvar alterações'
   return <><div className="admin-form-overlay" onMouseDown={event => { if (event.target === event.currentTarget && !saving) void requestClose() }}>
     <div ref={dialog} tabIndex={-1} className={renderPreview ? 'admin-form-panel has-preview' : 'admin-form-panel'} role="dialog" aria-modal="true" aria-labelledby="admin-form-title">
       <header>
@@ -345,12 +344,13 @@ function AdminEditor({ resource, fields, singular, renderPreview, editor, fixedC
           </fieldset>}
           {!readOnly && resource === 'cadeiras' && <p className="admin-field-wide">Para trocar o titular, use “Novo membro” e informe o número da cadeira. A confirmação preservará o anterior no histórico.</p>}
           {error && <p className="admin-field-wide admin-state-error" role="alert">{error}</p>}
+          {renderPreview && <button className="admin-preview-toggle admin-field-wide" type="button" aria-expanded={showPreview} onClick={() => setShowPreview(value => !value)}>{showPreview ? 'Ocultar pré-visualização' : 'Ver pré-visualização'}</button>}
           <div className="admin-form-actions">
             <button type="button" disabled={saving} onClick={() => void requestClose()}>{readOnly ? 'Fechar' : 'Cancelar'}</button>
             {!readOnly && <button type="submit" disabled={saving || coverPending}>{saving ? 'Salvando…' : coverPending ? 'Aguardando capa…' : saveLabel}</button>}
           </div>
         </form>
-        {renderPreview && <aside className={`admin-live-preview preview-${previewViewport}`} aria-label="Pré-visualização do conteúdo">
+        {renderPreview && showPreview && <aside className={`admin-live-preview preview-${previewViewport}`} aria-label="Pré-visualização do conteúdo">
           <div className="admin-preview-toolbar">
             <span>Pré-visualização</span>
             <div role="group" aria-label="Tamanho da pré-visualização">

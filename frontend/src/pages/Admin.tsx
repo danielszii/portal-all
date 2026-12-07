@@ -9,14 +9,18 @@ const modules = [
   { title: 'Notícias', description: 'Prepare e publique novidades da Academia.', action: 'Gerenciar notícias', to: '/admin/noticias', icon: Newspaper },
   { title: 'Agenda', description: 'Organize eventos, solenidades e encontros.', action: 'Gerenciar agenda', to: '/admin/agenda', icon: CalendarDays },
   { title: 'Membros', description: 'Atualize informações das cadeiras e seus titulares.', action: 'Gerenciar membros', to: '/admin/membros', icon: Users },
-  { title: 'Histórico', description: 'Acompanhe publicações, edições, exclusões e acessos.', action: 'Consultar histórico', to: '/admin/auditoria', icon: History },
+]
+
+const secondaryModules = [
   { title: 'Instituição', description: 'Consulte os dados institucionais e a diretoria publicados.', action: 'Consultar instituição', to: '/admin/instituicao', icon: Building2 },
   { title: 'Contas', description: 'Defina os perfis e o acesso de cada pessoa.', action: 'Gerenciar contas', to: '/admin/contas', icon: UserCog },
   { title: 'Portal', description: 'Personalize os destaques e textos exibidos em todas as páginas públicas.', action: 'Personalizar portal', to: '/admin/portal', icon: PanelsTopLeft },
+  { title: 'Histórico de alterações', description: 'Consulte publicações, edições, exclusões e acessos.', action: 'Consultar histórico', to: '/admin/auditoria', icon: History },
 ]
 
 export default function Admin() {
   const { user, can } = useAuth()
+  const secondaryVisible = secondaryModules.filter(module => canOpenAdminPage(module.to, can))
 
   return (
     <main className="admin-page">
@@ -46,6 +50,21 @@ export default function Admin() {
             </NavLink>
           ))}
         </nav>
+
+        {secondaryVisible.length > 0 && (
+          <section className="admin-secondary-section" aria-labelledby="admin-secondary-title">
+            <h2 id="admin-secondary-title">Configurações e acompanhamento</h2>
+            <nav className="admin-secondary-grid" aria-label="Configurações e acompanhamento">
+              {secondaryVisible.map(({ title, description, to, icon: Icon }) => (
+                <NavLink className="admin-history-link" to={to} key={to}>
+                  <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
+                  <span><strong>{title}</strong><small>{description}</small></span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </NavLink>
+              ))}
+            </nav>
+          </section>
+        )}
 
       </section>
     </main>

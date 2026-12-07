@@ -5608,6 +5608,29 @@ body {
 .admin-module-action svg { transition: transform .2s ease; }
 .admin-module-card:hover .admin-module-action svg { transform: translate(2px, -2px); }
 
+.admin-secondary-section { margin-top: 40px; }
+.admin-secondary-section h2 { margin: 0 0 18px; color: var(--heading-dark); font: 600 clamp(24px, 2vw, 30px)/1.2 var(--font-serif); }
+.admin-secondary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.admin-history-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--institutional-blue);
+  background: var(--surface);
+  text-decoration: none;
+}
+.admin-history-link > span { display: grid; flex: 1; gap: 4px; }
+.admin-history-link strong { color: var(--heading-dark); font: 600 21px/1.2 var(--font-serif); }
+.admin-history-link small { color: var(--graphite); font: 14px/1.5 var(--font-serif); }
+.admin-history-link:hover { border-color: var(--institutional-blue); }
+.admin-history-link:focus-visible { outline: 2px solid var(--institutional-blue); outline-offset: 3px; }
+.admin-preview-toggle { justify-self: start; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--institutional-blue); cursor: pointer; font: 700 11px/1.4 var(--font-mono); }
+.admin-preview-toggle:focus-visible { outline: 2px solid var(--institutional-blue); outline-offset: 3px; }
+@media (max-width: 650px) { .admin-secondary-grid { grid-template-columns: 1fr; } }
+
 @media (max-width: 900px) {
   .admin-module-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
