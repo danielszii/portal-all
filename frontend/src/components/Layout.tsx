@@ -245,6 +245,8 @@ export default function Layout() {
             <span>© {new Date().getFullYear()} Academia Limoeirense de Letras</span>
             <div className="footer-minimal-contact">
               <NavLink to="/acessibilidade">Acessibilidade</NavLink>
+              <NavLink to="/privacidade">Política de Privacidade</NavLink>
+              <NavLink to="/termos-de-uso">Termos de Uso</NavLink>
             </div>
           </div>
         </div>

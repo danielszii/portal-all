@@ -10,6 +10,8 @@ import Agenda from './pages/Agenda'
 import Noticias from './pages/Noticias'
 import Contato from './pages/Contato'
 import Acessibilidade from './pages/Acessibilidade'
+import PoliticaPrivacidade from './pages/PoliticaPrivacidade'
+import TermosDeUso from './pages/TermosDeUso'
 import Busca from './pages/Busca'
 import NaoEncontrada from './pages/NaoEncontrada'
 import Login from './pages/Login'
@@ -43,6 +45,8 @@ export const router = createBrowserRouter([
       { path: 'noticias', Component: Noticias },
       { path: 'contato', Component: Contato },
       { path: 'acessibilidade', Component: Acessibilidade },
+      { path: 'privacidade', Component: PoliticaPrivacidade },
+      { path: 'termos-de-uso', Component: TermosDeUso },
       { path: 'busca', Component: Busca },
       {
         Component: RequireAuth,

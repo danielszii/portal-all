@@ -3849,6 +3849,114 @@ h2 {
 .accessibility-content h2:not(:first-child) { margin-top: 36px; }
 .accessibility-content p { color: var(--graphite); font-size: 16px; line-height: 1.8; }
 
+.legal-document-updated {
+  color: var(--muted);
+  font: 11px/1.6 'Space Mono', monospace;
+  margin-top: 20px;
+}
+
+.legal-document-content {
+  max-width: 900px;
+  padding-bottom: 80px;
+}
+
+.legal-document-index {
+  margin-bottom: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--surface-soft);
+}
+
+.legal-document-index h2 {
+  margin: 0 0 18px;
+  color: var(--heading-dark);
+  font: 600 clamp(24px, 2.5vw, 30px)/1.2 var(--font-serif);
+}
+
+.legal-document-index ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 28px;
+  margin: 0;
+  padding-left: 24px;
+}
+
+.legal-document-index li {
+  padding-left: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.legal-document-index a {
+  color: var(--institutional-blue);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.legal-document-index a:hover,
+.legal-document-index a:focus-visible {
+  color: var(--navy);
+  text-decoration-color: currentColor;
+}
+
+.legal-document-content>section+section {
+  margin-top: 38px;
+}
+
+.legal-document-content>section {
+  scroll-margin-top: 110px;
+}
+
+.legal-document-content h2 {
+  color: var(--heading-dark);
+  font: 600 clamp(25px, 2.8vw, 34px)/1.2 var(--font-serif);
+  margin: 0 0 16px;
+}
+
+.legal-document-content h3 {
+  color: var(--navy);
+  font: 600 18px/1.4 var(--font-serif);
+  margin: 24px 0 10px;
+}
+
+.legal-document-content p,
+.legal-document-content li {
+  color: var(--graphite);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.legal-document-content p {
+  margin: 0 0 14px;
+}
+
+.legal-document-content ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.legal-document-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 52px;
+}
+
+@media (max-width: 640px) {
+  .legal-document-index ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .legal-document-related {
+    display: grid;
+  }
+}
+
 .agenda-local {
   font: 12px/1.5 'Space Mono', monospace;
   color: var(--muted);
