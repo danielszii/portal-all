@@ -60,5 +60,5 @@ export function mapAcervo(row: Prisma.AcervoItemGetPayload<object>): AcervoItem 
     pdf: row.pdfUrl, cover: row.capaUrl, purchaseUrl: row.compraUrl }
 }
 export function mapFoto(row: Prisma.GaleriaFotoGetPayload<object>): GaleriaFoto {
-  return { src: row.src, legenda: row.legenda }
+  return { src: row.src, legenda: row.legenda, ...(row.textoAlternativo && row.textoAlternativo !== row.legenda ? { textoAlternativo: row.textoAlternativo } : {}) }
 }

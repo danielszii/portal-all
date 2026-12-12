@@ -49,6 +49,7 @@ export type Evento = {
 export type GaleriaFoto = {
   src: string
   legenda: string
+  textoAlternativo?: string
 }
 
 export type Noticia = {

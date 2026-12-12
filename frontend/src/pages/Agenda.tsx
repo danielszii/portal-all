@@ -113,7 +113,7 @@ export default function Agenda() {
                 onClick={() => setGaleriaModal(i)}
                 aria-label={`Ampliar: ${foto.legenda}`}
               >
-                <img src={foto.src} alt={foto.legenda} loading="lazy" decoding="async" />
+                <img src={foto.src} alt={foto.textoAlternativo || foto.legenda} loading="lazy" decoding="async" />
                 <span className="galeria-legenda">{foto.legenda}</span>
               </button>
             ))}

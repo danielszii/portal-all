@@ -1,14 +1,12 @@
-import { useInstituicao } from '@/hooks/useInstituicao'
 import { preloadPublicRoute } from '@/services/api'
 import { useAuth } from '@/contexts/AuthContext'
 import { useEffect, useRef, useState } from 'react'
 import { Outlet, NavLink, useLocation, useNavigate } from 'react-router'
-import { LayoutDashboard, LockKeyhole, LogOut, Mail, Menu, Phone, Search, X } from 'lucide-react'
+import { LayoutDashboard, LockKeyhole, LogOut, Menu, Search, X } from 'lucide-react'
 import logoSrc from '@/imports/Logo_Vetorizada_A.L.L_sem_fundo.svg'
 import PageMetadata from './PageMetadata'
 
 export default function Layout() {
-  const institution = useInstituicao()
   const { isAuthenticated, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
@@ -24,8 +22,6 @@ export default function Layout() {
   const location = useLocation()
   const navigate = useNavigate()
   const close = () => setMenuOpen(false)
-  const institutionInfo = institution.data.info
-  const phoneHref = institutionInfo?.telefone?.replace(/[^\d+]/g, '')
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
@@ -248,18 +244,7 @@ export default function Layout() {
           <div className="footer-minimal-meta">
             <span>© {new Date().getFullYear()} Academia Limoeirense de Letras</span>
             <div className="footer-minimal-contact">
-              {institutionInfo?.telefone && (
-                <a href={`tel:${phoneHref}`}>
-                  <Phone size={13} aria-hidden="true" />
-                  {institutionInfo.telefone}
-                </a>
-              )}
-              {institutionInfo?.email && (
-                <a href={`mailto:${institutionInfo.email}`}>
-                  <Mail size={13} aria-hidden="true" />
-                  {institutionInfo.email}
-                </a>
-              )}
+              <NavLink to="/acessibilidade">Acessibilidade</NavLink>
             </div>
           </div>
         </div>

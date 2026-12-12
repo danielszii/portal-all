@@ -65,6 +65,28 @@ body,
   --radius: 2px;
 }
 
+.accessibility-menu { position: fixed; z-index: 2147483647; right: 10px; top: calc(50% + 42px); }
+.accessibility-menu-trigger { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: #2670e8; color: #fff; cursor: pointer; }
+.accessibility-menu-trigger svg { position: relative; z-index: 1; flex: 0 0 24px; width: 24px; height: 24px; }
+.accessibility-menu-label-mask { position: absolute; z-index: 1; right: 50%; top: 0; width: 180px; height: 40px; overflow: hidden; pointer-events: none; }
+.accessibility-menu-trigger-label { position: absolute; right: 30px; top: 0; display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px; border-radius: 8px; background: linear-gradient(135deg, #338cff, #1f5ed1); color: #fff; font: 600 13px/1 Arial, sans-serif; white-space: nowrap; transform: translateX(calc(100% + 30px)); transition: transform .45s ease; }
+.accessibility-menu:has(.accessibility-menu-trigger:hover) .accessibility-menu-trigger-label, .accessibility-menu:has(.accessibility-menu-trigger:focus-visible) .accessibility-menu-trigger-label { transform: translateX(0); }
+@media (prefers-reduced-motion: reduce) { .accessibility-menu-trigger, .accessibility-menu-trigger-label { transition: none; } }
+.accessibility-menu-panel { position: fixed; z-index: 3; right: 8px; top: clamp(8px, calc(var(--widget-top) - 220px), max(8px, calc(100dvh - 456px))); width: min(330px, calc(100vw - 16px)); max-height: min(440px, calc(100dvh - 16px)); overflow: auto; padding: 0 16px 16px; border: 1px solid #c3d8ef; border-radius: 10px; background: #fff; color: #062b50; box-shadow: 0 8px 28px #00254b33; font-family: Arial, sans-serif; }
+.accessibility-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px; padding: 14px 16px; background: #2670e8; color: #fff; }
+.accessibility-menu-heading strong { display: flex; align-items: center; gap: 8px; font: 700 16px/1.3 Arial, sans-serif; }
+.accessibility-menu-heading button { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: #fff; }
+.accessibility-menu-heading button:hover { background: #ffffff33; }
+.accessibility-menu-panel p { margin: 15px 0 12px; color: #444; font: 14px/1.5 Arial, sans-serif; }
+.accessibility-menu-panel button { cursor: pointer; }
+.accessibility-menu-panel > button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin-top: 8px; padding: 10px 12px; border: 1px solid #c3d8ef; border-radius: 6px; background: #f5f9fe; color: #062b50; text-align: left; font: 600 14px/1.4 Arial, sans-serif; }
+.accessibility-menu-panel > button[aria-pressed="true"] { border-color: #0353a3; background: #e7f1fc; }
+.accessibility-menu-panel > button span { font-size: 11px; }
+.accessibility-large-text #root { zoom: 1.2; }
+.accessibility-readable-text body, .accessibility-readable-text body :is(h1,h2,h3,h4,p,a,button,input,select,textarea,label,small,span) { font-family: Arial, sans-serif !important; letter-spacing: normal; }
+.accessibility-contrast { --institutional-blue: #003568; --deep-blue: #00264c; --secondary-blue: #003568; --institutional-accent: #003568; --heading-dark: #000; --paper: #fff; --surface: #fff; --surface-soft: #fff; --surface-tint: #fff; --ink: #000; --graphite: #000; --muted: #000; --line: #555; --focus-ring: #c00000; }
+.accessibility-contrast :is(a, button, input, select, textarea):focus-visible { outline: 3px solid #c00000; outline-offset: 3px; }
+
 * {
   box-sizing: border-box;
   border-color: var(--line);
@@ -3817,10 +3839,15 @@ h2 {
 
 .agenda-meta {
   font: 10px 'Space Mono', monospace;
-  color: var(--bronze);
+  color: var(--institutional-blue);
   letter-spacing: .06em;
   margin: 0 0 6px;
 }
+
+.accessibility-content { max-width: 900px; padding-bottom: 80px; }
+.accessibility-content h2 { color: var(--heading-dark); font: 600 clamp(28px, 3vw, 38px)/1.2 var(--font-serif); margin: 0 0 16px; }
+.accessibility-content h2:not(:first-child) { margin-top: 36px; }
+.accessibility-content p { color: var(--graphite); font-size: 16px; line-height: 1.8; }
 
 .agenda-local {
   font: 12px/1.5 'Space Mono', monospace;

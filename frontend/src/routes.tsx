@@ -9,6 +9,7 @@ import Acervo from './pages/Acervo'
 import Agenda from './pages/Agenda'
 import Noticias from './pages/Noticias'
 import Contato from './pages/Contato'
+import Acessibilidade from './pages/Acessibilidade'
 import Busca from './pages/Busca'
 import NaoEncontrada from './pages/NaoEncontrada'
 import Login from './pages/Login'
@@ -41,6 +42,7 @@ export const router = createBrowserRouter([
       { path: 'agenda', Component: Agenda },
       { path: 'noticias', Component: Noticias },
       { path: 'contato', Component: Contato },
+      { path: 'acessibilidade', Component: Acessibilidade },
       { path: 'busca', Component: Busca },
       {
         Component: RequireAuth,
