@@ -26,8 +26,7 @@ function renderContent(content: string) {
 export default function LegalDocument({ title, description, updatedAt, otherDocument, sections }: Props) {
   return <main className="legal-document-page">
     <section className="page-hero wrap">
-      <p className="eyebrow">Documentos institucionais</p>
-      <h1 className="page-title">{title}</h1>
+      <h1 className="page-title">{title === 'Termos de Uso' ? <>Termos de <em>uso</em></> : title === 'Política de Privacidade' ? <>Política de <em>privacidade</em></> : title}</h1>
       <p className="page-lede">{description}</p>
       <p className="legal-document-updated">Última atualização: {updatedAt}</p>
     </section>

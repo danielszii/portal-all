@@ -3844,11 +3844,6 @@ h2 {
   margin: 0 0 6px;
 }
 
-.accessibility-content { max-width: 900px; padding-bottom: 80px; }
-.accessibility-content h2 { color: var(--heading-dark); font: 600 clamp(28px, 3vw, 38px)/1.2 var(--font-serif); margin: 0 0 16px; }
-.accessibility-content h2:not(:first-child) { margin-top: 36px; }
-.accessibility-content p { color: var(--graphite); font-size: 16px; line-height: 1.8; }
-
 .legal-document-updated {
   color: var(--muted);
   font: 11px/1.6 'Space Mono', monospace;
@@ -5284,11 +5279,13 @@ body {
 /* ── Página de Login / Acesso Administrativo ── */
 .login-page {
   display: flex;
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow-y: auto;
   align-items: center;
   justify-content: center;
+  justify-content: safe center;
   background: var(--surface);
 }
 
@@ -5449,6 +5446,10 @@ body {
   transition: background .2s, box-shadow .2s, transform .2s;
 }
 
+.login-privacy { display: block; width: fit-content; margin: 0 0 0 auto; color: var(--muted); font: 11px/1.5 var(--font-mono); text-align: right; text-decoration: none; }
+.login-submit + .login-privacy { margin-top: -17px; }
+.login-privacy:hover, .login-privacy:focus-visible { color: var(--institutional-blue); text-decoration: underline; text-underline-offset: 3px; }
+
 .login-submit:hover {
   background: var(--institutional-gradient-hover);
   box-shadow: 0 11px 25px rgba(3, 83, 163, .27);
@@ -5519,6 +5520,7 @@ body {
   .login-form {
     gap: 17px;
   }
+  .login-submit + .login-privacy { margin-top: -13px; }
 }
 
 .catalog-pagination {
@@ -6171,6 +6173,7 @@ span {
   .login-form {
     gap: 10px;
   }
+  .login-submit + .login-privacy { margin-top: -6px; }
 
   .login-input-wrap,
   .login-submit {

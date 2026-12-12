@@ -120,11 +120,6 @@ try {
         id: `apresentacao-ocupacao-${numero}`, cadeiraId, academicoId, fundador: true, vigente: true,
         inicioAno: 1997 + numero, periodoTexto: `${1997 + numero}–presente`,
       } })
-      if (numero <= 12) await tx.producaoLiteraria.upsert({ where: { id: `apresentacao-texto-${numero}` }, update: {}, create: {
-        id: `apresentacao-texto-${numero}`, academicoId, titulo: `Palavras do Vale ${numero}`, tipo: numero % 2 ? 'Poema' : 'Crônica',
-        texto: 'Entre a memória e o rio, a palavra encontra seu caminho. Este texto demonstrativo apresenta como a produção literária dos membros será organizada no portal.',
-        status: 'PUBLICADO', publicadoEm: new Date('2026-01-15T12:00:00-03:00'),
-      } })
     }
 
     await tx.gestao.upsert({ where: { id: 'apresentacao-gestao-2026-2028' }, update: {}, create: { id: 'apresentacao-gestao-2026-2028', inicioAno: 2026, fimAno: 2028 } })

@@ -75,6 +75,7 @@ export default function Login() {
               {isSubmitting ? 'Entrando…' : loading ? 'Verificando acesso…' : 'Entrar'}
               <LockKeyhole size={15} strokeWidth={1.7} aria-hidden="true" />
             </button>
+            <NavLink className="login-privacy" to="/privacidade">Política de Privacidade</NavLink>
             </form>
           </div>
 
