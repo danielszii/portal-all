@@ -242,7 +242,7 @@ export default function Layout() {
           </div>
 
           <div className="footer-minimal-meta">
-            <span>© {new Date().getFullYear()} Academia Limoeirense de Letras</span>
+            <span>© {new Date().getFullYear()} Academia Limoeirense de Letras, Ciências e Artes</span>
             <div className="footer-minimal-contact">
               <NavLink to="/acessibilidade">Acessibilidade</NavLink>
               <NavLink to="/privacidade">Política de Privacidade</NavLink>
