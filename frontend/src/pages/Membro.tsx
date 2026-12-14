@@ -48,7 +48,7 @@ export default function Membro() {
   const chairNumber = formatNumeroCadeira(chair.number)
 
   return (
-    <main>
+    <main className="membro-page">
       {/* Breadcrumb */}
       <div className="membro-breadcrumb wrap">
         <NavLink to="/cadeiras" className="back-link">
@@ -183,33 +183,6 @@ export default function Membro() {
           </div>
         </div>
 
-        {/* Sidebar */}
-        <aside className="membro-aside">
-          <div className="membro-aside-block">
-            <p className="eyebrow">Informações</p>
-            <dl className="membro-aside-dl">
-              <div><dt>Cadeira</dt><dd>{chairNumber}</dd></div>
-              <div><dt>Categoria</dt><dd>{chair.category ?? 'Titular'}</dd></div>
-              <div><dt>Patrono</dt><dd>{chair.patron}</dd></div>
-              <div><dt>Fundador</dt><dd>{chair.founder}</dd></div>
-              <div><dt>Situação</dt><dd>{chair.status}</dd></div>
-              {chair.posse && <div><dt>Posse</dt><dd>{chair.posse}</dd></div>}
-            </dl>
-          </div>
-
-          <div className="membro-aside-block">
-            <p className="eyebrow">Navegação</p>
-            <NavLink className="text-link" to="/cadeiras">
-              Ver todas as cadeiras <ArrowUpRight size={14} />
-            </NavLink>
-            <NavLink className="text-link" to="/acervo">
-              Acervo da academia <ArrowUpRight size={14} />
-            </NavLink>
-            <NavLink className="text-link" to="/agenda">
-              Próximos eventos <ArrowUpRight size={14} />
-            </NavLink>
-          </div>
-        </aside>
       </section>
     </main>
   )

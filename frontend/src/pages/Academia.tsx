@@ -132,13 +132,12 @@ export default function Academia() {
             const integrantes = conselho.integrantes
             return <section className="diretoria-conselho" key={conselho.id} aria-labelledby={`conselho-${conselho.id}`}>
               <div className="diretoria-conselho-heading"><h3 id={`conselho-${conselho.id}`}>{conselho.nome}</h3><span>{integrantes.length} integrante{integrantes.length !== 1 ? 's' : ''}</span></div>
-              <div className="diretoria-grid">{integrantes.map(d => (
-                <article className="diretoria-card" key={`${d.cargo}-${d.nome}`}>
-                  <div className="diretoria-card-top"><p className="meta">{d.cargo || 'Integrante'}</p></div>
-                  <h3>{d.nome}</h3>
-                  <p className="diretoria-posse">Desde {d.posse}</p>
-                </article>
-              ))}</div>
+              <ul className="diretoria-lista">{integrantes.map(d => (
+                <li className="diretoria-integrante" key={`${d.cargo}-${d.nome}`}>
+                  <span className="diretoria-integrante-nome">{d.nome}</span>
+                  <span className="diretoria-integrante-detalhes"><span>{d.cargo || 'Integrante'}</span>{d.posse && <small>Desde {d.posse}</small>}</span>
+                </li>
+              ))}</ul>
             </section>
           })}</div>
           <div className="section-actions">

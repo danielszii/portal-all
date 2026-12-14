@@ -2751,8 +2751,15 @@ h2 {
 .diretoria-conselhos { display: grid; gap: clamp(44px, 6vw, 72px); }
 .diretoria-conselho { display: grid; gap: 18px; }
 .diretoria-conselho-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
-.diretoria-conselho-heading h3 { margin: 0; color: var(--heading-dark); font: 500 clamp(1.45rem, 2.5vw, 2rem)/1.1 var(--font-serif); }
+.diretoria-conselho-heading h3 { margin: 0; color: var(--heading-dark); font: 600 clamp(30px, 3vw, 42px)/1.1 var(--font-serif); }
 .diretoria-conselho-heading span { color: var(--muted); font: 700 8px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.diretoria-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.diretoria-integrante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr); align-items: center; gap: 12px 32px; padding: 18px 0; }
+.diretoria-integrante + .diretoria-integrante { border-top: 1px solid var(--line); }
+.diretoria-integrante-nome { color: var(--heading-dark); font: 500 clamp(19px, 1.7vw, 23px)/1.3 var(--font-serif); overflow-wrap: anywhere; }
+.diretoria-integrante-detalhes { display: grid; gap: 5px; color: var(--institutional-blue); font: 700 10px/1.5 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; }
+.diretoria-integrante-detalhes small { color: var(--muted); font: 400 10px/1.5 var(--font-mono); letter-spacing: 0; text-transform: none; }
+@media (max-width: 600px) { .diretoria-integrante { grid-template-columns: 1fr; gap: 7px; padding: 16px 0; } }
 
 /* Academia — diretoria */
 .diretoria-grid {
@@ -3270,8 +3277,9 @@ h2 {
 }
 
 .membro-photo-wrap {
-  position: sticky;
-  top: 120px;
+  position: static;
+  width: 280px;
+  max-width: 100%;
 }
 
 .membro-hero-meta {
@@ -3328,6 +3336,12 @@ h2 {
   flex-direction: column;
   gap: 56px;
 }
+
+.membro-page .membro-body { display: block; padding-block: clamp(40px, 5vw, 64px) clamp(64px, 7vw, 96px); }
+.membro-page .membro-content { max-width: 900px; gap: clamp(36px, 5vw, 56px); }
+.membro-page .membro-patrono { padding: 0; border: 0; background: transparent; }
+.membro-page .membro-patrono-nome { color: var(--heading-dark); }
+.membro-page .membro-dl > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 .membro-section {
   display: flex;
@@ -4347,6 +4361,8 @@ h2 {
     grid-template-columns: 200px 1fr;
     gap: 40px;
   }
+
+  .membro-photo-wrap { width: 200px; }
 
   .membro-body {
     grid-template-columns: 1fr 220px;
